@@ -1,0 +1,393 @@
+/* THE REAL Foundation website — shared brand skin.
+   DESIGN-DIRECTION PASS (Nov 29, 2026, Shawn's ruling): light, warm,
+   open — the layout language of the draft Shawn shared. Warm-white
+   background #FFFBF6, ink text #1C1713, soft peach bands #FFE9DE, warm
+   hairline #EDDCD1, white cards, pill buttons, a real-people photo
+   mosaic beside the homepage headline, big orange stat numbers, and
+   horizontal scrolling people/story rows. Nothing black-heavy.
+   Brand orange stays the build's settled #D85A30 (hover/deep #B8451F,
+   also used for small orange text so it stays readable on light).
+   Anton display + Archivo body, real photography only, light in both
+   system modes. Responsive throughout: fluid type via clamp, grids
+   collapse to one column, nothing fixed-width — the live Wix mobile
+   hero overlap bug cannot exist in this CSS. */
+:root{color-scheme:light;
+--bg:#FFFBF6;--panel:#FFFFFF;--panel2:#FFE9DE;--peach:#FFE9DE;--line:#EDDCD1;--line-strong:#DCC3B2;--ink:#1C1713;--mut:#5D524B;--org:#D85A30;--org-dk:#B8451F}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:Anton,Archivo,sans-serif;font-weight:400;text-transform:uppercase;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,88px);line-height:.98}
+.home-hero h1{font-size:clamp(21px,3.2vw,32px);line-height:1.15}
+h2{font-size:clamp(30px,5vw,50px)}
+h3{font-family:Archivo,sans-serif;font-weight:800;font-size:20px;line-height:1.2;margin:0}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.peach{background:var(--peach)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:15px 28px;border-radius:999px;background:var(--org);color:#fff;font-family:Archivo,sans-serif;font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:var(--org-dk)}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.alt:hover{background:transparent;border-color:var(--org-dk);color:var(--org-dk)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--org);outline-offset:3px}
+.kick{font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--org-dk);margin:0 0 14px}
+.recipe{font-family:Anton,Archivo,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(40px,7vw,88px);line-height:.98;color:var(--ink);margin:0 0 10px}
+.recipe span{color:var(--org-dk)}
+.mut{color:var(--mut)}
+/* nav — compact opaque bar (logo, Donate pill, hamburger on phone).
+   Desktop: sticky bar, dropdowns open on hover/focus and on click.
+   Phone (mirrors the live site): the bar scrolls away, the hamburger
+   opens a full-screen white menu, and the group parents are buttons
+   that expand in place — a parent tap never navigates. */
+nav.site-nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.site-nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;text-decoration:none;margin-right:auto}
+/* The lockup asset is trimmed to its mark (370x75, no dead padding),
+   so the visible height = height - vertical padding (10px) - border
+   (2px): 68px renders the mark at a true 56px. */
+.logo img{display:block;height:68px;width:auto;background:#fff;padding:5px 9px;border-radius:4px;border:1px solid var(--line)}
+nav.site-nav .links{display:flex;align-items:center}
+nav.site-nav .links>a,nav.site-nav .drop-btn{text-decoration:none;font-weight:600;font-size:15px;margin-left:18px;color:var(--mut);background:none;border:0;font-family:inherit;cursor:pointer;padding:6px 0;display:inline-flex;align-items:center;gap:5px}
+nav.site-nav .links>a:hover,nav.site-nav .drop-btn:hover{color:var(--org-dk)}
+nav.site-nav .btn{min-height:44px;padding:10px 22px;font-size:15px}
+/* the phone menu carries its own Donate in the giving cluster;
+   the bar keeps the one primary Donate beside the links */
+nav.site-nav .links>a.nav-donate-m{display:none}
+/* donatemenu (Nov 30): Donate is also a plain DESKTOP menu item (.nav-donate-d,
+   styled by the .links>a rule above) sitting beside Tributes at the end of the
+   links; it is hidden at phone widths (rule in the <=860px block below), where
+   the open menu already leads with the .nav-donate-m Donate button. */
+/* pagebuilder5 (Dec 6, 2026): with "Create Your Fundraising Page" in the
+   menu (pagebuilder3) the desktop bar ran out of room — the links
+   squeezed, their text wrapped onto two lines, and items overlapped
+   slightly at wide widths. Desktop only (min-width:861px; the <=860px
+   phone drawer further down is untouched): the bar may use more of the
+   screen, and the items get slightly smaller type, tighter spacing,
+   and nowrap, so every label stays on one line. No item is dropped or
+   renamed, and the base rules above stay as they were. */
+@media(min-width:861px){
+nav.site-nav .wrap{max-width:1480px;padding-left:24px;padding-right:24px;gap:14px}
+nav.site-nav .links>a,nav.site-nav .drop-btn{font-size:14px;margin-left:12px;white-space:nowrap}
+nav.site-nav .btn{padding:10px 18px}
+}
+.nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:14px 6px 14px 14px}
+.nav-toggle-bars{display:block;width:26px;height:2.5px;background:var(--org);position:relative}
+.nav-toggle-bars::after{content:"";position:absolute;left:0;top:8px;width:26px;height:2.5px;background:var(--org)}
+.nav-toggle-x{display:none;font-size:30px;line-height:.8;color:var(--org-dk)}
+.links .drop{position:relative;display:inline-block}
+.links .drop::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px}
+@media(max-width:860px){.links .drop::after{display:none}}
+.links .caret{font-size:11px;transition:transform .15s ease}
+.links .drop-menu{position:absolute;top:100%;left:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;display:none;flex-direction:column;min-width:200px;box-shadow:0 18px 40px -22px rgba(60,15,0,.35);z-index:60}
+.links .drop:hover .drop-menu,.links .drop:focus-within .drop-menu,.links .drop.open .drop-menu{display:flex}
+.links .drop.open .caret{transform:rotate(180deg)}
+.links .drop-menu a{margin-left:0;padding:8px 10px;border-radius:9px;white-space:nowrap;text-decoration:none;font-weight:600;font-size:15px;color:var(--mut)}
+.links .drop-menu a:hover{background:#FFE9DE;color:var(--org-dk)}
+@media(max-width:860px){
+.logo img{height:58px}
+nav.site-nav{position:relative}
+.nav-toggle{display:block}
+nav.site-nav .links{display:none}
+nav.site-nav.menu-open .wrap{position:fixed;top:0;left:0;right:0;background:var(--bg);z-index:70;border-bottom:1px solid var(--line)}
+nav.site-nav.menu-open .links{display:flex;flex-direction:column;align-items:stretch;position:fixed;inset:0;z-index:60;background:#fff;padding:96px 24px 36px;overflow-y:auto}
+nav.site-nav.menu-open .nav-toggle-bars{display:none}
+nav.site-nav.menu-open .nav-toggle-x{display:block}
+nav.site-nav .links>a,nav.site-nav .drop-btn{margin-left:0;font-size:19px;font-weight:700;color:var(--ink);padding:15px 2px;width:100%;justify-content:space-between;border-bottom:1px solid var(--line)}
+nav.site-nav.menu-open .links>a.nav-donate-m{display:flex;justify-content:center;margin-top:16px;padding:15px 22px;border-bottom:0;color:#fff;font-size:17px}
+nav.site-nav .links>a.nav-donate-d{display:none}
+nav.site-nav .links .drop{display:block}
+nav.site-nav .links .drop-menu{position:static;display:none;box-shadow:none;border:0;border-radius:0;padding:2px 0 12px 18px;min-width:0;background:transparent}
+nav.site-nav .links .drop.open .drop-menu{display:flex}
+nav.site-nav .links .drop-menu a{font-size:17px;padding:10px 8px;white-space:normal}
+/* donatefix (Nov 30): the phone bar must fit logo + Donate pill + hamburger
+   at 360px — smaller mark, an unsqueezable pill, a tighter gap */
+nav.site-nav .wrap{gap:10px}
+nav.site-nav .logo img{height:42px;padding:3px 6px}
+#navDonate{display:inline-flex;flex:none;min-height:42px;padding:9px 18px;font-size:14px}
+}
+/* hero — soft peach band, headline beside a real-people photo mosaic
+   (home) or a framed real photo (Hub preview), 6px orange bottom border */
+.hero{background:var(--peach);border-bottom:6px solid var(--org);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}
+/* home hero on phone: the group photo rides in the text flow, directly
+   after the headline, what-we-do line and buttons, instead of sitting
+   below the whole text column */
+.home-hero .hero-side>img.hero-photo{display:none}
+.home-hero .hero-photo-inline{display:block;height:auto;margin-top:22px}}
+.hero .goal-line{font-family:Anton,Archivo,sans-serif;font-size:clamp(26px,4.4vw,46px);line-height:1.08;text-transform:uppercase;margin:22px 0 0;max-width:22ch}
+.hero .goal-line .amt{color:var(--org-dk)}
+.hero .tax{font-size:15px;color:#57493F;max-width:52ch;margin:16px 0 0}
+.hero .hero-sub{font-size:clamp(18px,2.1vw,21px);line-height:1.45;color:var(--ink);max-width:46ch;margin:18px 0 0}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;transform:rotate(-2deg)}
+.mosaic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;box-shadow:0 18px 40px -20px rgba(60,15,0,.45);display:block;background:#F6C9B5}
+.mosaic img:nth-child(3n+2){transform:translateY(22px)}
+@media(max-width:860px){.mosaic{transform:none}.mosaic img:nth-child(3n+2){transform:none}}
+.hero-photo{width:100%;height:100%;max-height:540px;object-fit:cover;object-position:center 30%;border-radius:20px;border:6px solid #fff;box-shadow:0 24px 50px -24px rgba(60,15,0,.4);display:block}
+.hero-photo-inline{display:none}
+/* live goal counter (Dec 1, 2026, Shawn's placement call): in the open
+   hero space to the right of the headline on desktop (the .hero-side
+   stack, top-aligned beside the kick and headline lines); on phones the
+   inline twin stacks in the text flow under the headline and buttons.
+   Figures arrive from /api/goal-progress (the CRM season log totals);
+   until a verified figure lands, the card carries the goal alone and
+   the bar stays empty. The number is set as text, never counted up;
+   only the bar width eases. */
+.hero-side{display:flex;flex-direction:column;gap:22px;align-self:start}
+.hero-side .hero-photo{height:auto;max-height:430px}
+.goal-counter{background:#FFF9F1;border:2px solid var(--org);border-radius:16px;padding:20px 22px;box-shadow:0 18px 40px -24px rgba(60,15,0,.35)}
+.goal-counter .gc-kick{font-weight:800;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--org-dk);margin:0}
+.goal-counter .gc-head{font-size:21px;font-weight:800;line-height:1.25;color:var(--ink);margin:8px 0 0}
+.goal-counter .gc-sub{font-size:14.5px;font-weight:600;color:#57493F;margin:6px 0 0}
+/* goalcard1 (Dec 3, 2026, Shawn's spec): raised and goal the same big
+   size, side by side, matching the give page's goalcard1 duo. The
+   raised figure stays hidden until the first successful feed read. */
+.gc-duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-top:14px}
+.gc-fig .gc-raised,.gc-fig .gc-goal{font-family:Anton,Archivo,sans-serif;font-weight:400;font-size:clamp(30px,3.2vw,38px);line-height:1.05;color:var(--ink);display:block}
+.gc-fig small{display:block;font-family:Archivo,sans-serif;font-size:14.5px;font-weight:600;color:#57493F;margin-top:5px}
+.gc-fig-goal{border-left:2px solid #F3DFC9;padding-left:16px}
+.gc-fig[hidden]{display:none}
+@media(max-width:560px){.gc-duo{gap:10px}.gc-fig-goal{padding-left:10px}.gc-fig .gc-raised,.gc-fig .gc-goal{font-size:26px}.goal-counter .gc-head{font-size:19px}}
+.gc-meter{height:8px;background:#F3DFC9;border-radius:99px;overflow:hidden;margin:14px 0 12px}
+.gc-fill{display:block;height:100%;width:0;background:var(--org);border-radius:99px;transition:width 1.4s ease}
+.goal-counter .gc-line{margin:0;font-size:16px;font-weight:600;color:var(--ink)}
+.goal-counter .gc-asof{display:block;font-size:13px;font-weight:400;color:#57493F;margin-top:4px}
+.goal-counter-inline{display:none}
+@media(max-width:860px){
+.goal-counter-side{display:none}
+.goal-counter-inline{display:block;margin-top:22px}}
+@media(prefers-reduced-motion:reduce){.gc-fill{transition:none}}
+/* new donor ticker (Dec 1, 2026): a gently scrolling line inside the
+   counter card, under the progress line. Newest gift first; entries
+   come from the TICKER array in site.js. No amounts, ever. */
+.gc-ticker-wrap{margin-top:14px;border-top:1px solid #F3DFC9;padding-top:10px}
+.gc-ticker-head{font-size:17px;font-weight:800;color:var(--ink);margin:0}
+.gc-ticker{margin-top:8px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.gc-ticker-track{display:flex;align-items:center;width:max-content;animation:gcscrollx 75s linear infinite}
+.gc-ticker:hover .gc-ticker-track{animation-play-state:paused}
+.gc-ticker-item{white-space:nowrap;font-size:19px;font-weight:700;color:#57493F}
+.gc-ticker-sep{color:var(--org);font-size:10px;margin:0 12px}
+@keyframes gcscrollx{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.gc-ticker-track{animation:none}}
+/* proof strip / stats band — big orange numbers, draft style */
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.proof div{padding:14px 0 6px;border-top:2px solid var(--org)}
+.proof .big{font-family:Anton,Archivo,sans-serif;font-weight:400;font-size:clamp(30px,4vw,44px);line-height:1;color:var(--org-dk)}
+.proof span{display:block;color:var(--mut);font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-top:6px}
+@media(max-width:560px){.proof{grid-template-columns:minmax(0,1fr)}}
+/* generic grids + cards */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 12px 30px -24px rgba(60,15,0,.35)}
+.tile p{color:var(--mut);font-size:16px;margin:8px 0 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,4vw,34px);box-shadow:0 12px 30px -24px rgba(60,15,0,.35)}
+/* quotes */
+.voices-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
+@media(max-width:760px){.voices-grid{grid-template-columns:minmax(0,1fr)}}
+.voice-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;margin:0;box-shadow:0 12px 30px -24px rgba(60,15,0,.35)}
+.voice-card blockquote{margin:0;font-size:19px;line-height:1.5}
+.voice-card figcaption{margin-top:14px;color:var(--mut);font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+/* Giving is Personal — slow-scrolling tribute stories */
+.gip-sub{color:var(--mut);font-size:19px;margin-top:10px}
+.trib-marquee{overflow:hidden;margin-top:30px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.trib-track{display:flex;gap:16px;width:max-content;animation:tribx 90s linear infinite}
+.trib-marquee:hover .trib-track,.trib-marquee:focus-within .trib-track,.trib-marquee.paused .trib-track{animation-play-state:paused}
+@keyframes tribx{to{transform:translateX(-50%)}}
+.trib-card{width:min(400px,86vw);flex:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:0;box-shadow:0 12px 30px -24px rgba(60,15,0,.35)}
+.trib-card img{width:100%;height:auto;display:block;background:#F6C9B5}
+.trib-body{padding:22px 24px 24px}
+.trib-kind{color:var(--org-dk);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0}
+.trib-card h3{margin:8px 0 4px;font-size:22px}
+.trib-for{color:var(--mut);font-size:15px;margin:0 0 12px}
+.trib-card blockquote{margin:0;font-size:18px;line-height:1.5}
+.trib-more{margin-top:12px;color:var(--mut);font-size:15px;line-height:1.55}
+.gip-line{font-family:Anton,Archivo,sans-serif;text-transform:uppercase;font-size:clamp(24px,4vw,40px);line-height:1.1;margin:34px 0 0}
+/* story timeline */
+.timeline{margin-top:36px;border-left:2px solid var(--line)}
+.tl-entry{position:relative;padding:0 0 34px 30px}
+.tl-entry::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;background:var(--org)}
+.tl-entry h3{font-family:Anton,Archivo,sans-serif;font-weight:400;text-transform:uppercase;font-size:24px;letter-spacing:.02em}
+.tl-entry p{color:var(--ink);font-size:18px;margin-top:8px;max-width:56ch}
+.tl-photo{display:block;width:100%;max-width:400px;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:14px;background:#F6C9B5}
+/* people listings */
+.people-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:30px}
+.person{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 14px;text-align:center}
+.person img{width:104px;height:104px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 10px;border:2px solid var(--line)}
+.person .initials{width:104px;height:104px;border-radius:50%;background:var(--panel2);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-family:Anton,Archivo,sans-serif;font-size:30px;color:var(--org-dk)}
+.person b{display:block;font-size:15.5px;line-height:1.3}
+.person span{display:block;color:var(--mut);font-size:13px;margin-top:4px;line-height:1.4}
+/* close + footer */
+.close{border-top:1px solid var(--line);text-align:center}
+.close p{margin:16px auto 28px;color:var(--mut)}
+footer.site-foot{background:#FFF6EE;padding:32px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+footer.site-foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-start}
+.footer-logo img{display:block;height:68px;width:auto;background:#fff;padding:5px 9px;border-radius:4px;border:1px solid var(--line)}
+/* The Foundation name as a headline, never a footnote (Shawn, Nov 29):
+   wherever the name stands as an identity line it renders in display
+   type; the legal words around it stay their settled readable size. */
+.foundation-name{display:block;font-family:Anton,Archivo,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(23px,3vw,31px);line-height:1.15;letter-spacing:.015em;color:var(--ink);margin-bottom:5px}
+footer.site-foot a:hover{color:var(--org-dk)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:760px){.meet-grid{grid-template-columns:minmax(0,1fr)!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trib-track,.photo-track,.count-track,.face-track{animation:none!important}}
+
+/* people search (Ambassadors / Allies) */
+.psearch{margin-top:20px}
+.psearch input{width:100%;max-width:560px;min-height:54px;padding:14px 18px;border:1.5px solid var(--line-strong,#CBB9A6);border-radius:999px;background:#fff;color:var(--ink);font:500 17px Archivo,sans-serif}
+.psearch input:focus{outline:3px solid var(--org);outline-offset:2px}
+.psearch-count{margin-top:12px;min-height:24px;font-size:16px}
+.people-grid .person-link{text-decoration:none;color:inherit}
+.person:target{outline:3px solid var(--org);outline-offset:3px;border-radius:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line-strong,#CBB9A6);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font:600 14px Archivo,sans-serif;cursor:pointer}
+.chip span{color:var(--org-dk);font-weight:800}
+.chip:hover{border-color:var(--org)}
+
+/* Giving Tuesday band (Home) + story video embed */
+.gt-band{background:var(--org);color:#fff;text-align:center;font-weight:700;font-size:16px;padding:12px 16px;display:flex;align-items:center;justify-content:center;gap:8px 16px;flex-wrap:wrap}
+.gt-band .btn{min-height:38px;padding:9px 20px;font-size:14px;background:#fff;color:var(--org-dk)}
+.gt-band .btn:hover{background:var(--peach);color:var(--org-dk)}
+.video-embed{position:relative;aspect-ratio:16/9;margin-top:16px;border-radius:16px;overflow:hidden;background:#000}
+.video-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* Donor story form (Home) + live community counter line */
+.live-count{font-size:17px;margin-top:14px}
+.story-form{display:grid;gap:10px;max-width:560px;margin-top:16px}
+.story-form input,.story-form select,.story-form textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line2);border-radius:12px;padding:12px 14px;width:100%}
+.story-form textarea{resize:vertical}
+.story-form .btn{justify-self:start}
+
+/* movement restoration (Nov 29): photo flow, tiles, places, nav dropdown */
+.photo-flow{overflow:hidden;margin-top:30px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.photo-track{display:flex;gap:12px;width:max-content;animation:tribx 70s linear infinite}
+.photo-flow:hover .photo-track,.photo-flow:focus-within .photo-track{animation-play-state:paused}
+.photo-track img{height:150px;width:auto;max-width:260px;border-radius:14px;border:1px solid var(--line);object-fit:cover}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.grid.two{grid-template-columns:minmax(0,1fr)}}
+.tile-photo{width:100%;height:170px;object-fit:cover;border-radius:12px;margin-bottom:14px;display:block}
+.move-links{margin-top:14px;font-weight:700}
+@media(max-width:860px){.move-links a{display:inline-flex;align-items:center;min-height:44px}}
+.places{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.places span{border:1.5px solid var(--line-strong,#CBB9A6);background:#fff;color:var(--ink);border-radius:999px;padding:7px 13px;font:600 13.5px Archivo,sans-serif}
+.places span b{color:var(--org-dk)}
+
+
+/* homepage phone-first order (Nov 29): hero numbers + people carousels + founder */
+.hero-nums{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:26px;padding-top:18px;border-top:2px solid var(--org)}
+.hero-nums b{display:block;font-family:Anton,Archivo,sans-serif;font-weight:400;font-size:clamp(26px,3.4vw,36px);line-height:1;color:var(--org-dk)}
+.hero-nums span{display:block;color:#57493F;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:5px}
+.face-row{display:flex;gap:14px;overflow-x:auto;padding:28px 2px 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.face-card{flex:none;width:min(228px,62vw);scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:0;box-shadow:0 12px 30px -24px rgba(60,15,0,.35)}
+.face-card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#F6C9B5}
+.face-card figcaption{padding:12px 14px 14px}
+.face-card b{display:block;font-size:16.5px;line-height:1.25}
+.face-card span{display:block;color:var(--mut);font-size:13.5px;margin-top:3px}
+.founder-grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+@media(max-width:760px){.founder-grid{grid-template-columns:minmax(0,1fr)}}
+.founder-photo{width:100%;max-width:280px;height:auto;border-radius:18px;border:1px solid var(--line);display:block}
+
+.count-flow{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.count-track{display:flex;width:max-content;animation:tribx 55s linear infinite}
+.count-flow:hover .count-track{animation-play-state:paused}
+.count-track .ci{display:flex;align-items:baseline;gap:8px;padding:2px 26px;font:600 17px Archivo,sans-serif;color:var(--mut);white-space:nowrap;border-right:1px solid var(--line)}
+.count-track .ci b{font-family:Anton,sans-serif;font-weight:400;font-size:24px;color:var(--org-dk)}
+
+/* walkthrough pass (Nov 29): vision line, founder/story photos, static stories */
+.vision-band{text-align:center;padding:34px max(5vw,16px) 4px}
+.vision-band p{font-family:Anton,Archivo,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(28px,4.6vw,46px);line-height:1.12;margin:0 auto;max-width:26ch}
+.vision-band p b,.vision-line b{color:var(--org-dk);font-weight:400}
+.vision-line{font-family:Anton,Archivo,sans-serif;text-transform:uppercase;font-size:clamp(24px,3.6vw,36px);line-height:1.15;margin-top:22px}
+.founder-photos{display:grid;gap:12px}
+.founder-photos img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block}
+/* founder band carries ONE photo of Shawn (team-shawn.jpg) at every width;
+   the second crop was removed from the markup entirely (owner, Nov 29) */
+.story-photo{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block;margin-top:26px}
+.story-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.story-photos img{width:100%;height:100%;object-fit:cover;border-radius:18px;border:1px solid var(--line);display:block}
+@media(max-width:760px){.story-photos{grid-template-columns:minmax(0,1fr)}}
+.trib-track.static{animation:none;width:auto;flex-wrap:wrap;justify-content:center;padding:0 max(5vw,16px)}
+
+/* walkthrough batch 2 (Nov 29): scrolling people streams — the faces of
+   the community flow past with names and places; the section doors to
+   the full listings sit under each stream. */
+.face-flow{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+/* The track is a horizontal flex row exactly two copies wide; facex
+   shifts it by precisely one copy (half the track + half the 14px gap
+   that joins the copies) so the loop seam never jumps. */
+.face-track{display:flex;flex-direction:row;gap:14px;width:max-content;padding:28px 4px 12px;animation:facex 95s linear infinite}
+@keyframes facex{to{transform:translateX(calc(-50% - 7px))}}
+.face-track.reverse{animation-direction:reverse}
+.face-flow:hover .face-track,.face-flow:focus-within .face-track{animation-play-state:paused}
+/* Giving is Personal: with more than three stories the track trades its
+   wrap for a swipeable scroll row (add class "scroll" beside "static"). */
+.trib-track.scroll{animation:none;width:auto;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:10px}
+.trib-track.scroll .trib-card{scroll-snap-align:start}
+/* THE REAL Hub moment: one big peach circle, the community's faces
+   around the ring, the people as the primary click. */
+.hub-moment{text-align:center}
+/* the ring faces straddle the circle's edge by design; the section clips
+   them at its own edges so they can never push the page sideways */
+.hub-band{overflow:clip}
+.hub-circle{position:relative;width:min(540px,94vw);aspect-ratio:1;margin:6px auto 0;border-radius:50%;background:radial-gradient(circle at 50% 36%,#FFF6EC,#FFE9DE 58%,#FFDCC6);border:2px solid var(--line-strong);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:13%;box-shadow:0 24px 50px -28px rgba(60,15,0,.35)}
+.hub-circle .kick{margin-bottom:10px}
+.hub-circle p{max-width:34ch}
+.hub-meet{font-size:17px;margin-top:12px}
+/* Ring faces sit by container-relative percentages (--x/--y on each
+   face, points on the circle), never viewport units: the circle is
+   square (aspect-ratio 1), so a face's center lands on the ring at
+   any rendered size, phone included. */
+.hub-face{position:absolute;left:var(--x);top:var(--y);width:62px;height:62px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 8px 18px -8px rgba(60,15,0,.5);transform:translate(-50%,-50%)}
+@media(max-width:560px){.hub-face{width:48px;height:48px}}
+.hub-free{max-width:56ch;margin:26px auto 0}
+
+/* Stay informed (stayinformed build, Dec 3, 2026): the home section
+   and the footer capture on every content page. Same form furniture
+   as the application form (label.field, 1.5px warm hairlines, 12px
+   radius), so the capture belongs to the page wherever it sits. */
+.stay-band{background:var(--peach);border-top:1px solid var(--line)}
+.stay-form{display:grid;gap:10px;max-width:640px;margin-top:18px}
+.stay-form label.field{display:block;font-size:13px;font-weight:700;color:var(--mut,#5D524B);margin-top:8px}
+.stay-form input,.stay-form select{display:block;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line2);border-radius:12px;padding:12px 14px;width:100%;margin-top:6px}
+.stay-form .stay-checks input{display:inline-block;width:auto;margin:0}
+.stay-form .stay-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.stay-form .stay-row{grid-template-columns:minmax(0,1fr)}}
+.stay-checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.stay-checks label{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line-strong,#CBB9A6);background:#fff;color:var(--ink);border-radius:999px;padding:9px 15px;font:600 14.5px Archivo,sans-serif;cursor:pointer}
+.stay-checks input{width:auto;accent-color:var(--org);margin:0}
+.stay-form .err{color:#B3351F;font-size:15px;font-weight:600;margin:6px 0 0}
+.stay-form .btn{justify-self:start}
+.stay-thanks{max-width:640px;margin-top:18px;background:#fff;border:1.5px solid var(--line2);border-radius:12px;padding:18px}
+.stay-thanks b{font-family:Anton,Archivo,sans-serif;font-weight:400;text-transform:uppercase;font-size:22px;letter-spacing:.02em;color:var(--ink);display:block;margin-bottom:4px}
+.stay-thanks p{margin:0;color:var(--mut)}
+.stay-hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+/* Footer capture: one full-width block above the footer's own row
+   carrying the SAME complete form as the home section (every field
+   required, so a short version could never send). */
+.foot-stay{width:100%;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:22px}
+.foot-stay h3{font-family:Anton,Archivo,sans-serif;font-weight:400;text-transform:uppercase;font-size:21px;letter-spacing:.02em;color:var(--ink);margin:0 0 4px}
+.foot-stay p{margin:0 0 6px;color:var(--mut)}
+.foot-stay .stay-form{margin-top:10px;max-width:860px}
+.foot-stay .stay-thanks{margin-top:10px}
+/* pagebuilder9 (Dec 6, 2026): home page top cleanup, Danielle
+   Patterson's design feedback via Shawn (with the orange banner,
+   the peach background and all the outlines, the white space and
+   clean feel of the original site were lost; she asked for the
+   same bold headline on white with one clear orange button).
+   Every rule in this block is scoped to the home page: the
+   .gt-band exists only on index.html, the hero rules ride
+   .home-hero (which only the home hero carries), and the REAL 60
+   band rule reaches only the band that follows the home hero.
+   No other page's rendering moves; the base rules above stay as
+   they were for every other page that shares them. */
+.gt-band{background:var(--bg);color:var(--ink);font-weight:600;font-size:15.5px;padding:11px 16px;border-bottom:1px solid var(--line)}
+.gt-band::before{content:"";flex:none;width:28px;height:3px;border-radius:2px;background:var(--org)}
+.home-hero{background:var(--bg);border-bottom:1px solid var(--line)}
+.home-hero .hero-cta .btn.alt{min-height:44px;padding:8px 4px;background:transparent;border:0;border-radius:0;color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:5px}
+.home-hero .hero-cta .btn.alt::after{content:"\2192";text-decoration:none}
+.home-hero .hero-cta .btn.alt:hover{background:transparent;color:var(--org-dk);text-decoration-color:var(--org-dk)}
+.home-hero .goal-counter{border:1px solid var(--line)}
+.home-hero .hero-nums{border-top:1px solid var(--line)}
+.home-hero + .real60-band{background:var(--bg);border-bottom:1px solid var(--line)}
